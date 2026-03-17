@@ -25,6 +25,21 @@ public class AccountController {
         return accountService.retrieveAllAccounts();
     }
 
+    @GetMapping("/{id}")
+    ResponseEntity<Account> getAccountById(@PathVariable int id) {
+        try {
+            Account retrievedAccount = accountService.getAccountById(id);
+
+            if (retrievedAccount == null) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+
+            return new ResponseEntity<>(retrievedAccount, HttpStatus.OK);
+        }catch (IllegalArgumentException e) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+    }
+
     @PostMapping
     ResponseEntity<Account> createAccount(@RequestBody Account newAccount) {
         Account response = accountService.addAccount(newAccount);

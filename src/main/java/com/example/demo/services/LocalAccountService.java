@@ -29,4 +29,13 @@ public class LocalAccountService implements AccountService {
         }
         return newAccount;
     }
+
+    @Override
+    public Account getAccountById(int id) throws IllegalArgumentException{
+        if (id <= 0) {
+            throw new IllegalArgumentException("Negative and zero values not allowed for ID");
+        }
+
+        return accountRepository.findAccountById(id);
+    }
 }

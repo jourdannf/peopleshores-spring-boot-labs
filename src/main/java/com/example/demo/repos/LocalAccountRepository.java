@@ -29,7 +29,7 @@ public class LocalAccountRepository implements AccountRepository{
 
     @Override
     public Account findAccountById(int id) {
-        for (Account account : getAllAccounts()) {
+        for (Account account : accounts) {
             if (account.getId() == id) {
                 return account;
             }
