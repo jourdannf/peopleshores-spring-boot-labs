@@ -3,12 +3,12 @@ package com.example.demo.controllers;
 import com.example.demo.entities.Account;
 import com.example.demo.repos.AccountRepository;
 import com.example.demo.services.AccountService;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.HttpServerErrorException;
 
 import java.util.List;
 
@@ -45,5 +45,16 @@ public class AccountController {
         Account response = accountService.addAccount(newAccount);
 
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/batch")
+    ResponseEntity<List<Account>> createMultipleAccounts(@RequestBody List<Account> newAccounts) {
+        List<Account> responses = accountService.addMultipleAccounts(newAccounts);
+
+        if (!responses.isEmpty()) {
+            return new ResponseEntity<>(responses, HttpStatus.CREATED);
+        }
+
+        return new ResponseEntity<>(HttpStatus.CONFLICT);
     }
 }

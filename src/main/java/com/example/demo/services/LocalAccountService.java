@@ -4,6 +4,7 @@ import com.example.demo.entities.Account;
 import com.example.demo.repos.AccountRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -37,5 +38,20 @@ public class LocalAccountService implements AccountService {
         }
 
         return accountRepository.findAccountById(id);
+    }
+
+    @Override
+    public List<Account> addMultipleAccounts(List<Account> newAccounts){
+        List<Account> accountsToAdd = new ArrayList<>();
+
+        for (Account newAccount : newAccounts){
+            if (accountRepository.findAccountById(newAccount.getId()) == null) {
+                accountsToAdd.add(newAccount);
+            }
+        }
+
+        accountRepository.batchInsert(accountsToAdd);
+
+        return accountsToAdd;
     }
 }

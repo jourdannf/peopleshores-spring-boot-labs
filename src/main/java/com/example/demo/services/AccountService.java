@@ -13,4 +13,6 @@ public interface AccountService {
     Account addAccount(Account newAccount);
 
     Account getAccountById(int id) throws UncheckedException;
+
+    List<Account> addMultipleAccounts(List<Account> newAccounts);
 }
