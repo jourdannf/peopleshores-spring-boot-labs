@@ -8,4 +8,6 @@ import java.util.List;
 @Service
 public interface AccountService {
     List<Account> retrieveAllAccounts();
+
+    Account addAccount(Account newAccount);
 }
