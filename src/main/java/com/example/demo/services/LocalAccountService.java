@@ -24,7 +24,9 @@ public class LocalAccountService implements AccountService {
 
     @Override
     public Account addAccount(Account newAccount) {
-        accountRepository.saveAccount(newAccount);
+        if(accountRepository.findAccountById(newAccount.getId()) != null) {
+            accountRepository.saveAccount(newAccount);
+        }
         return newAccount;
     }
 }

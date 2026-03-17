@@ -39,18 +39,12 @@ public class LocalAccountRepository implements AccountRepository{
     }
 
     @Override
-    public void saveAccount(Account account) {
-        if (findAccountById(account.getId()) != null) {
-            accounts.add(account);
-        }
+    public void saveAccount(Account newAccount) {
+        accounts.add(newAccount);
     }
 
     @Override
-    public void batchInsert(List<Account> accounts) {
-        for (Account account : accounts) {
-            if (findAccountById(account.getId()) != null){
-                accounts.add(account);
-            }
-        }
+    public void batchInsert(List<Account> newAccounts) {
+        accounts.addAll(newAccounts);
     }
 }
