@@ -19,7 +19,6 @@ public class AccountController {
     @Autowired
     AccountService accountService;
 
-
     @GetMapping
     List<Account> getAllAccounts() {
         return accountService.retrieveAllAccounts();
